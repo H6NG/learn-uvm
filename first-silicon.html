@@ -3393,7 +3393,7 @@ UVM_ERROR ... pop gave 14, expected 0</pre></div>
   });
 
   FS.lesson({
-    id: 'paths', ch: 5, n: 2, title: 'Who does a path reach?', sub: 'Two agents, two sets of wires: aim each config_db setting at the right parts', kind: 'code', bench: 'fifo_pair', detail: ['config'], defines: { TIMEOUT: '1us' },
+    id: 'paths', ch: 5, n: 2, title: 'Who does a path reach?', sub: 'Two agents, two sets of wires: aim each config_db setting at the right parts', kind: 'code', bench: 'fifo_pair', detail: ['config'], defines: { TIMEOUT: '1us' }, realStart: true, // the driver and always @(*) both write to b, and Verilator runs that block more often than the standard says
     files: [{ name: 'top.sv', src: D + '2-top.sv', edit: true }], given: [...pair('fifo_env', 'fifo_test', 'fifo_scoreboard', 'fifo_seq'), ...own('fifo_agent', 'fifo_driver', 'fifo_monitor', 'fifo_if')],
     intro: `<p>With one agent, the path <code>"*"</code> was good enough: everyone who asks gets the same wires. With two agents it isn’t. <code>in_agent</code> needs the wires <code>a</code> of the first FIFO, and <code>out_agent</code> the wires <code>b</code> of the second.</p>
 <p>A setting in the <code>config_db</code> has a <b>path</b>: a pattern for the full names of the parts that may find it. Full names start at the top, such as <code>uvm_test_top.env.in_agent.driver</code>. In the pattern, <code>*</code> stands for any text, dots included, or for nothing at all.</p>

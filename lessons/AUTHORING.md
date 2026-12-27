@@ -41,7 +41,7 @@ Read these first, in this order: `PLAN.md` (what the course is), `lessons/3-3-ha
 | `detail` | optional `['build', 'config']`: gives those quiet events a step in the replay |
 | `cover: true` | shows the Coverage tab even before anything is covered |
 | `whole: true` | the answer hint shows the whole file instead of only the new lines |
-| `realStart: true` | don’t compare the starting code with the real simulator, because it crashes there on purpose |
+| `realStart: true` | don’t compare the starting code with the real simulator, because it crashes there on purpose, or because Verilator itself differs from the standard (say so in a comment) |
 | `random: true` | the log depends on random numbers, so the real simulator is compared on its verdict only |
 | `quiz: { q, a, ok }` | chapter 1 only: one question that lets people skip the lesson |
 

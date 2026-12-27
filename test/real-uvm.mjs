@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process'; import fs from 'node:fs'; import 
 const UVM = process.env.UVM_HOME; if (!UVM) { console.log('Set UVM_HOME first. See the top of this file.'); process.exit(2); }
 const run = (cmd, args) => new Promise(ok => execFile(cmd, args, { maxBuffer: 1e9, timeout: 600000 }, (e, out, err) => ok({ e, out, err })));
 // Keep our testbench's own messages; the real library also reports about itself.
-const mine = l => l.filter(x => /^UVM_(INFO|WARNING|ERROR|FATAL) (?!:)/.test(x) && !/\[(UVM\/|NO_DPI_USED|NO_VISIT_CHECK)/.test(x)).map(x => x.replace(/^(UVM_\w+) \S*\/([\w.]+\(\d+\))/, '$1 $2').replace(/ (uvm_\w+\.svh?\(\d+\)) @/, ' @').replace(/@@\S+/g, '@@').replace(/ {2,}/g, ' ').trim());
+const mine = l => l.filter(x => /^UVM_(INFO|WARNING|ERROR|FATAL) (?!:)/.test(x) && !/\[(UVM\/|NO_DPI_USED|NO_DPI_TSTNAME|NO_VISIT_CHECK)/.test(x)).map(x => x.replace(/^(UVM_\w+) \S*\/([\w.]+\(\d+\))/, '$1 $2').replace(/ (uvm_\w+\.svh?\(\d+\)) @/, ' @').replace(/@@\S+/g, '@@').replace(/ {2,}/g, ' ').trim());
 const count = (l, s) => l.filter(x => x.startsWith('UVM_' + s)).length, jobs = [];
 for (const l of pick(process.argv.slice(2))) {
   const start = edits(l, FS.startOf), sol = edits(l, FS.solOf);
