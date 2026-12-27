@@ -1,0 +1,174 @@
+{
+ "auto": {
+  "lines": 83,
+  "sha": "e8b2f5a001a3400b"
+ },
+ "predictor": {
+  "lines": 83,
+  "sha": "763715bb0bfc52a1"
+ },
+ "stale": {
+  "lines": 17,
+  "sha": "5c44d1aaac85d4dd"
+ },
+ "fresh": {
+  "lines": 15,
+  "sha": "a77adf905a5f4b7d"
+ },
+ "check": {
+  "lines": 8,
+  "sha": "fa7cb9c74c903ac9"
+ },
+ "check_predictor": {
+  "lines": 8,
+  "sha": "543d7368c0c982b7"
+ },
+ "builtin": {
+  "lines": 1108,
+  "sha": "19edf0a99a5c4f57"
+ },
+ "builtin_predictor": {
+  "lines": 1108,
+  "sha": "5599c17ce8c1b461"
+ },
+ "response": {
+  "lines": 26,
+  "sha": "33bd7950936dc26c"
+ },
+ "threads": {
+  "lines": 10,
+  "sha": "3d980238ecb2dbd1"
+ },
+ "field": {
+  "lines": 20,
+  "sha": "2b88e845c2ed6770"
+ },
+ "address": {
+  "lines": 16,
+  "sha": "515f06e8e4bf0ab1"
+ },
+ "random": {
+  "lines": 8,
+  "sha": "7132a48d1947534a"
+ },
+ "constraint": {
+  "lines": 4,
+  "sha": "0762a93f7bd21edc"
+ },
+ "policy": {
+  "lines": 426,
+  "sha": "6d50175e61404fa6"
+ },
+ "mistakes": {
+  "lines": 23,
+  "sha": "43a47fa35d92e200"
+ },
+ "unlocked": {
+  "lines": 11,
+  "sha": "d84f78a0e228dd1f"
+ },
+ "hook": {
+  "lines": 14,
+  "sha": "d69b9a6533966dd1"
+ },
+ "lock": {
+  "lines": 7,
+  "sha": "0b3d1dd0ae1d8175"
+ },
+ "no_sequencer": {
+  "lines": 3,
+  "sha": "74a3b1f09e87b0a2"
+ },
+ "no_adapter": {
+  "lines": 2,
+  "sha": "0158ccfb9c060508"
+ },
+ "no_predictor_adapter": {
+  "lines": 3,
+  "sha": "262ec75fb2cbcdc9"
+ },
+ "no_predict": {
+  "lines": 7,
+  "sha": "86ea76c4f215cdb9"
+ },
+ "auto UVM_HIGH": {
+  "lines": 152,
+  "sha": "9708dbaff7419f2f"
+ },
+ "hook UVM_HIGH": {
+  "lines": 22,
+  "sha": "12f4e3a4dc8a79bb"
+ },
+ "predictor UVM_HIGH": {
+  "lines": 178,
+  "sha": "422574555653d589"
+ },
+ "fresh UVM_HIGH": {
+  "lines": 27,
+  "sha": "d27bc74baf5cc505"
+ },
+ "check_predictor UVM_HIGH": {
+  "lines": 19,
+  "sha": "03a986391f17e446"
+ },
+ "builtin RESET": {
+  "lines": 1110,
+  "sha": "7b3b16faf63bf0d0"
+ },
+ "auto RESET": {
+  "lines": 83,
+  "sha": "e8b2f5a001a3400b"
+ },
+ "predictor RESET": {
+  "lines": 83,
+  "sha": "763715bb0bfc52a1"
+ },
+ "builtin STUCK": {
+  "lines": 1110,
+  "sha": "0345aeda3278602a"
+ },
+ "auto STUCK": {
+  "lines": 85,
+  "sha": "45e9c65646be15f7"
+ },
+ "predictor STUCK": {
+  "lines": 85,
+  "sha": "5b4d0602a8176777"
+ },
+ "builtin COUNT": {
+  "lines": 1108,
+  "sha": "19edf0a99a5c4f57"
+ },
+ "auto COUNT": {
+  "lines": 83,
+  "sha": "8a380c7e682168ba"
+ },
+ "predictor COUNT": {
+  "lines": 83,
+  "sha": "e5530935b98bc187"
+ },
+ "builtin W1C": {
+  "lines": 1172,
+  "sha": "821279c4005fd8de"
+ },
+ "auto W1C": {
+  "lines": 84,
+  "sha": "0435bbdd468dbd66"
+ },
+ "predictor W1C": {
+  "lines": 84,
+  "sha": "8850ea1f998e9ade"
+ },
+ "builtin RC": {
+  "lines": 1138,
+  "sha": "2d6f8f8b6fd5917c"
+ },
+ "auto RC": {
+  "lines": 83,
+  "sha": "3f8c6482f664babc"
+ },
+ "predictor RC": {
+  "lines": 83,
+  "sha": "688c042205ed386f"
+ }
+}
