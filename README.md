@@ -39,6 +39,8 @@ UVM_HOME=... node test/real-uvm.mjs   # runs the lesson code on the real UVM lib
 - Random values differ from other simulators, even with the same seed.
 - On a real simulator, set the time unit to 1 ns. With Verilator that's `--timescale 1ns/1ns`.
 
-## Fonts
+## Licence
 
-Barlow, Barlow Condensed and IBM Plex Mono, under the SIL Open Font License. The licence texts are in `app/fonts/`.
+The code and the lessons are under the MIT licence, see `LICENSE`.
+
+The fonts Barlow, Barlow Condensed and IBM Plex Mono are under the SIL Open Font License. The licence texts are in `app/fonts/`.

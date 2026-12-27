@@ -165,7 +165,7 @@ The first two are settled. The rest use their defaults unless you say otherwise.
 2. **Installing Verilator and z3, the constraint solver it uses, with Homebrew.** Settled: installed after checking their security. Check 2 uses UVM 2020.3.2 from the `uvm-2020-3.2-vlt` branch of chipsalliance/uvm-verilator, because the newest Accellera version stopped with an error under Verilator.
 3. **Name and theme.** Default: First Silicon and the bug cabinet. Easy to change now, harder after step 1.
 4. **Its own git repo.** Settled: this folder is its own repo.
-5. **Licence.** Default: MIT for the code and CC BY 4.0 for the lessons, so others can reuse and translate them.
+5. **Licence.** Settled: MIT for the code and the lessons. The fonts keep their own licence.
 
 ## Later, if you want it
 
@@ -185,4 +185,3 @@ The first two are settled. The rest use their defaults unless you say otherwise.
 - Compare the lessons with the real library: `UVM_HOME=... node test/real-uvm.mjs <lesson id>`. In progress for chapters 2 to 10.
 - `SEEDS=200 node test/lessons.mjs` for all tape-outs. In progress.
 - Firefox was never tested.
-- Decide on the licence and add the licence file.
