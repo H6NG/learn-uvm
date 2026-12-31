@@ -39,14 +39,14 @@ try {
   await go('#/cabinet'); await nap(300); ok('6 bugs pinned', /^6 caught/m.test(await txt('.board'))); await shot('cabinet');
   await cdp('Page.reload'); await until(`document.querySelector('.drawers')`); ok('progress survives a reload', /6 caught/.test(await txt('.board')));
   // sizes
-  for (const [w, h] of [[1024, 700], [720, 900], [390, 800]]) { await size(w, h); for (const p of ['#/', '#/lesson/by-hand', '#/lesson/five-jobs', '#/lesson/handshake', '#/lesson/alu-tapeout', '#/cabinet']) { await go(p); if (p === '#/lesson/handshake') { await click('#run'); await idle(); await nap(300); } ok(`${w} px ${p} has no sideways scroll`, !await wide()); await shot(`w${w}${p.replace(/\W+/g, '-')}`); } }
+  for (const [w, h] of [[1024, 700], [720, 900], [390, 800]]) { await size(w, h); for (const p of ['#/', '#/lesson/by-hand', '#/lesson/five-jobs', '#/lesson/handshake', '#/lesson/alu-tapeout', '#/cabinet']) { await go(p); if (p === '#/lesson/handshake') { await idle(); await click('#run'); await idle(); await nap(300); } ok(`${w} px ${p} has no sideways scroll`, !await wide()); await shot(`w${w}${p.replace(/\W+/g, '-')}`); } }
   }
   // every lesson the way a learner goes through it: guess, run, watch, take the hints, use the answer
   await size(1366, 820);
   for (const l of await js(`FS.LESSONS.filter(l=>l.kind!=='hand').map(l=>({id:l.id,ch:l.ch,kind:l.kind,ok:l.predict?.ok,quiz:l.quiz?.ok,cover:!!l.cover}))`)) {
     if (only.length && !only.includes(l.id) && !only.includes('ch' + l.ch)) continue; const name = `ch${l.ch}-${l.id}`;
     try {
-      await js(`(()=>{for(const k of Object.keys(localStorage))localStorage.removeItem(k)})()`); await go('#/'); await cdp('Page.reload'); await until(`document.querySelector('.path')`); await go('#/lesson/' + l.id); await shot(name + '-1');
+      await js(`FS.store.restart()`); await nap(120); await go('#/'); await cdp('Page.reload'); await until(`document.querySelector('.path')`); await go('#/lesson/' + l.id); await shot(name + '-1');
       if (l.ok !== undefined) await click(`[data-a="${l.ok}"]`); else await click('#run'); await nap(50); await until(`!document.querySelector('#run').disabled`, 'the first run', 60000); await nap(500); await shot(name + '-2'); if (l.kind === 'code') ok(`${name}: the starting code isn't accepted`, !await js(`/It works/.test(document.querySelector('#win')?.innerText??'')`));
       for (let i = 0; i < 20 && await js(`!!document.querySelector('#hint')`); i++) await click('#hint'); await shot(name + '-3'); await click('#put'); await click('#run'); await nap(50); await until(`!document.querySelector('#run').disabled`, 'the answer to run', 90000); await nap(500);
       if (l.kind === 'tapeout') { await until(`document.querySelector('#ship')`); await click('#ship'); await nap(700); ok(`${name}: clean tape-out`, /Clean tape-out/.test(await txt('#verdict')), await txt('#verdict')); } else ok(`${name}: the answer works on the page`, /It works/.test(await txt('#win')), await txt('#verdict'));

@@ -4,6 +4,8 @@ Learn UVM by catching bugs in chips. You write SystemVerilog testbench code, run
 
 **To play:** double-click `first-silicon.html`. It needs no installation and no internet connection.
 
+**Your progress** is saved in the browser as you go, also offline: finished lessons, bugs, code, and where you were. “Your progress” on the first page lets you start over, or save it all to a file. Each browser keeps its own, and a private window forgets it.
+
 All 40 lessons and 40 bugs are in. Some lessons still have to be compared with the real UVM library: see the end of `PLAN.md`. To write lessons, read `lessons/AUTHORING.md`.
 
 ## What's inside
@@ -25,6 +27,7 @@ The build needs only [Node](https://nodejs.org) 22 or newer, with no packages to
 node build.mjs            # makes first-silicon.html
 node test/lessons.mjs     # starting code fails, answers pass, 200 random seeds
 node test/page.mjs        # plays the page in Chrome, from disk
+node test/keep.mjs        # does the page remember? reloads, two tabs, a killed browser, start over
 node test/icarus.mjs      # compares the engine with Icarus Verilog
 node test/verilator.mjs   # the same with Verilator: classes, constraints, coverage
 node test/reg/run.mjs     # the register layer, against saved results from the real library

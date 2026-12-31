@@ -4,7 +4,7 @@ const root = path.dirname(fileURLToPath(import.meta.url)), read = f => fs.readFi
 const ENGINE = ['values', 'kernel', 'lex', 'parse', 'types', 'solve', 'compile', 'builtin', 'cover', 'sim'].map(f => `engine/${f}.js`);
 const find = (d, re) => fs.readdirSync(path.join(root, d), { recursive: true }).map(f => `${d}/${f.split(path.sep).join('/')}`).filter(f => re.test(f)).sort();
 export const DATA = ['chips/bugs.js', ...find('chips', /\/(bugs|bench)\.js$/).filter(f => f !== 'chips/bugs.js'), 'lessons/chapters.js', ...find('lessons', /lessons?\.js$/)];
-const APP = ['beetle', 'run', 'replay', 'zip', 'editor', 'views', 'sheet', 'app'].map(f => `app/${f}.js`);
+const APP = ['store', 'beetle', 'run', 'replay', 'zip', 'editor', 'views', 'sheet', 'app'].map(f => `app/${f}.js`);
 const sv = []; for (const d of ['mini-uvm', 'chips', 'lessons']) for (const f of fs.readdirSync(path.join(root, d), { recursive: true })) if (/\.svh?$/.test(f)) sv.push(`${d}/${f.split(path.sep).join('/')}`);
 const font = (family, file, w) => `@font-face{font-family:"${family}";font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'app/fonts', file)).toString('base64')}) format("woff2")}`;
 const fonts = [['Barlow', 'barlow-400.woff2', 400], ['Barlow', 'barlow-600.woff2', 600], ['Barlow Condensed', 'barlow-condensed-600.woff2', 600], ['IBM Plex Mono', 'plex-mono-400.woff2', 400], ['IBM Plex Mono', 'plex-mono-600.woff2', 600]].map(a => font(...a)).join('\n');

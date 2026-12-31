@@ -21,7 +21,7 @@ main{flex:1;min-height:0}
 .board{background:var(--board);color:#fff;padding:clamp(20px,3vw,40px) max(4vw,16px) 28px}
 .wrap{max-width:1200px;margin:0 auto}
 .hero{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:20px}
-.hero h1{font-size:clamp(38px,5vw,52px)}.hero p{margin:8px 0 0;max-width:52ch;font-size:18px}
+.hero .acts{margin:0}.hero h1{font-size:clamp(38px,5vw,52px)}.hero p{margin:8px 0 0;max-width:52ch;font-size:18px}
 .path{width:100%;display:block}.path a:hover .body{fill:#25304d}.path a:focus-visible{outline:3px solid var(--glow)}
 .path text{font-family:var(--cond);font-weight:600;fill:#fff}
 .band{padding:32px max(4vw,16px)}
@@ -85,6 +85,7 @@ main{flex:1;min-height:0}
 .pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}.pinv{background:var(--ink);border-radius:4px;padding:8px 14px}.pinv span{display:block;font-size:15px;color:#cfe0ff}.pinv b{font:600 32px/1.2 var(--mono)}
 .drive{padding:16px;background:var(--paper);border-bottom:1px solid var(--line)}.drive label{font-weight:600;display:inline-flex;align-items:center;gap:8px}.drive input{font:600 18px var(--mono);width:84px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;padding:4px 10px}
 .hist{border-collapse:collapse;font:15px var(--mono);margin:0 16px 16px;min-width:min(460px,90%)}.hist th,.hist td{padding:5px 14px 5px 0;text-align:left;border-bottom:1px solid var(--line)}.hist th{font:600 15px Barlow,Arial}.hist .bad td{background:var(--badwash);color:var(--bad);font-weight:600}
+#keep{background:var(--badwash);border-bottom:3px solid var(--bad);padding:10px 16px;flex:none}#keep:empty{display:none}.ask{border-left:6px solid var(--copper);background:#fff;padding:12px 16px;margin:12px 0;max-width:640px}.ask p{margin:0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:6px;padding:12px 18px;max-width:min(90vw,520px);z-index:9}#toast:empty{display:none}
 @keyframes drop{0%{transform:translateY(-24px) rotate(-14deg)}70%{transform:translateY(4px) rotate(2deg)}100%{transform:none}}.fresh svg{animation:drop .6s ease-out}
 @media(min-width:1000px) and (min-height:600px){.lesson{height:100%}.text,.work{height:100%;overflow:auto}.work{overflow:hidden}.stage{flex:none;max-height:68%;overflow:auto}.pane{min-height:0}.work.free{overflow:auto}}
